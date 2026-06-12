@@ -57,19 +57,19 @@ ALL_RATING_COLS = ["overall"] + EMOTION_COLS
 # key = ชื่อมาตรฐานที่โค้ดทั้งโปรเจคจะใช้ / value = ชื่อในไฟล์ของแล็บ
 # ──────────────────────────────────────────────────────────────────────
 COLUMN_MAP = {
-    "user_id":      "user_id",        # ADAPT
-    "stimulus_id":  "stimulus_id",    # ADAPT
-    "domain":       "domain",         # ADAPT: ค่าควรเป็น art/fashion/landscape
-    "overall":      "overall",        # ADAPT: คะแนนความสวยรวม 1-7
-    "like":         "like",           # ADAPT: 'Liked it' 1-5
-    "beautiful":    "beautiful",      # ADAPT: 'I found it beautiful'
-    "distasteful":  "distasteful",    # ADAPT
-    "impressed":    "impressed",      # ADAPT
-    "intellectual": "intellectual",   # ADAPT: 'Challenged me intellectually'
-    "motivated":    "motivated",      # ADAPT: 'Motivated me to act'
-    "nostalgic":    "nostalgic",      # ADAPT
-    "sad":          "sad",            # ADAPT
-    "amused":       "amused",         # ADAPT
+    "user_id":      "user_id",
+    "stimulus_id":  "sample_id",
+    "domain":       "genre",          # ค่าจริง: art/fashion/scenery
+    "overall":      "Aesthetic",      # เก็บเป็น 0-6 ในไฟล์ → +1 ให้เป็น 1-7
+    "like":         "Like",           # เก็บเป็น 0-4 ในไฟล์ → +1 ให้เป็น 1-5
+    "beautiful":    "Beautiful",
+    "distasteful":  "Distasteful",
+    "impressed":    "Impressed",
+    "intellectual": "Intellectually",
+    "motivated":    "Motivated",
+    "nostalgic":    "Nostalgic",
+    "sad":          "Sad",
+    "amused":       "Amused",
 }
 
 DOMAIN_NORMALIZE = {
@@ -88,8 +88,8 @@ def load_interactions(data_dir: str | Path) -> pd.DataFrame:
     """
     data_dir = Path(data_dir)
 
-    # ADAPT: เดาว่าเป็น CSV ไฟล์เดียว — ถ้าแยกไฟล์ต่อ domain ให้แก้ตรงนี้
-    candidates = list(data_dir.glob("*.csv")) + list(data_dir.glob("*.parquet"))
+    # ไฟล์ interaction หลักคือ ratings.csv (รวมทุก domain ในไฟล์เดียว)
+    candidates = list(data_dir.glob("ratings*.csv")) + list(data_dir.glob("ratings*.parquet"))
     if not candidates:
         raise FileNotFoundError(
             f"ไม่พบไฟล์ .csv/.parquet ใน {data_dir} — "
@@ -114,6 +114,12 @@ def load_interactions(data_dir: str | Path) -> pd.DataFrame:
             f"คอลัมน์ที่มีในไฟล์: {list(df.columns)}\n"
             "→ แก้ COLUMN_MAP ให้ map ถูก"
         )
+
+    # ไฟล์เก็บ emotion เป็น 0-based (0-4) แต่ paper รายงานเป็น 1-5 → +1 ให้ตรงสเกล
+    # ส่วน overall (Aesthetic) ในไฟล์ตรงกับสเกล paper อยู่แล้ว ไม่ต้อง shift
+    for col in EMOTION_COLS:
+        if col in df.columns:
+            df[col] = df[col] + 1
 
     df["domain"] = (
         df["domain"].astype(str).str.lower().str.strip().map(DOMAIN_NORMALIZE)
