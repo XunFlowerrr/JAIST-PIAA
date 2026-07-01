@@ -8,7 +8,7 @@ RQ3 — สูตรส่วนตัวสัมพันธ์กับบุ
   - Openness สูง → weight ของ "intellectual" (Challenged me intellectually) สูง?
   - Emotional Stability สูง → weight ของ "sad"/"distasteful" (negative emotions) ต่ำ?
 
-TIPI scoring (10 ข้อ, 1-7 Likert, ตามมาตรฐาน Gosling et al. 2003):
+TIPI scoring (10 ข้อ, 0-6 Likert ตามข้อมูล XPASS-Vis จริง; มาตรฐาน Gosling et al. 2003):
   Q1  Extraverted, enthusiastic            (+)
   Q2  Critical, quarrelsome                (-)  -> Agreeableness (reverse)
   Q3  Dependable, self-disciplined         (+)  -> Conscientiousness
@@ -25,7 +25,7 @@ TIPI scoring (10 ข้อ, 1-7 Likert, ตามมาตรฐาน Gosling e
   Conscientiousness    = mean(Q3, 8−Q8)
   Emotional Stability  = mean(8−Q4, Q9)
   Openness             = mean(Q5, 8−Q10)
-  (reverse score บน 1-7 scale คือ 8 - x)
+  (reverse score บน 0-6 scale คือ 6 - x; ข้อมูลจริงเก็บเป็น integer 0-6
 
 วิธีใช้:
   python exp_rq3_personality.py --weights user_formula_weights.csv \
@@ -68,7 +68,7 @@ def find_tipi_columns(df: pd.DataFrame) -> list[str]:
 def compute_big5(df: pd.DataFrame, q: list[str]) -> pd.DataFrame:
     """q คือ list ชื่อคอลัมน์ Q1..Q10 เรียงตามลำดับ"""
     Q = {i + 1: df[q[i]].astype(float) for i in range(10)}
-    rev = lambda x: 8 - x
+    rev = lambda x: 6 - x  # 0-6 scale (XPASS-Vis); reverse = max+min-x = 6-x
     out = pd.DataFrame({
         "Extraversion":       (Q[1] + rev(Q[6])) / 2,
         "Agreeableness":      (rev(Q[2]) + Q[7]) / 2,

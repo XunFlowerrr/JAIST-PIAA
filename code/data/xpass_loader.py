@@ -223,6 +223,40 @@ def make_user_folds(df: pd.DataFrame, n_folds: int = 5, seed: int = 42):
     return folds
 
 
+def load_official_folds(data_dir, n_folds: int = 5, genre: str = "art",
+                        version_prefix: str = "v3"):
+    """อ่าน official user split จาก Dataset/split/{version_prefix}_fold{i}/{genre}/
+    (โครงสร้างเดียวกับที่ repo XPASS-Simple ของพี่ใช้ — เพื่อให้ fold เทียบกันตรงๆได้)
+
+    target  = user_id ใน test_PIAA.txt ของ fold นั้น (ผู้ใช้ที่ personalize/ประเมินผล)
+    general = user_id ใน train_users_GIAA.txt + val_users_GIAA.txt (ผู้ใช้ที่ใช้ fit สูตรกลาง)
+
+    หมายเหตุ: user set เหมือนกันทุก genre ภายใน fold เดียวกัน (verify แล้ว) จึงอ่านจาก
+    genre เดียวพอ ไม่ต้องอ่านซ้ำทุก genre
+
+    คืนค่า: list ของ dict {"general": array(user_ids), "target": array(user_ids)}
+    เหมือน make_user_folds() — ใช้แทนกันได้ตรงๆใน exp1_main.py
+    """
+    data_dir = Path(data_dir)
+    folds = []
+    for i in range(1, n_folds + 1):
+        fold_dir = data_dir / "split" / f"{version_prefix}_fold{i}" / genre
+        test_path = fold_dir / "test_PIAA.txt"
+        with open(test_path, encoding="utf-8") as f:
+            target = sorted({int(line.split("\t")[0]) for line in f if line.strip()})
+
+        general = set()
+        for fname in ("train_users_GIAA.txt", "val_users_GIAA.txt"):
+            with open(fold_dir / fname, encoding="utf-8") as f:
+                general.update(int(line.strip()) for line in f if line.strip())
+
+        folds.append({
+            "general": np.array(sorted(general)),
+            "target": np.array(target),
+        })
+    return folds
+
+
 def split_target_user(df_user: pd.DataFrame, n_train: int = 100,
                       n_test: int = 50, seed: int = 42):
     """แบ่งข้อมูลของ target user 1 คน (ภายใน 1 domain):

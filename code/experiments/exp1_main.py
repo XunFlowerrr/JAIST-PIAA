@@ -35,7 +35,7 @@ from sklearn.model_selection import KFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data.xpass_loader import (EMOTION_COLS, load_interactions,
-                               make_user_folds, split_target_user)
+                               load_official_folds, split_target_user)
 
 CORE7 = [c for c in EMOTION_COLS if c not in ("like", "beautiful")]
 ALPHAS = np.logspace(-2, 3, 11)
@@ -154,13 +154,19 @@ def main():
     ap.add_argument("--n_train_list", default="100",
                     help="เช่น 10,25,50,100")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--out_prefix", default="exp1",
+                    help="prefix สำหรับไฟล์ output เช่น exp1 หรือ exp1_qwen2")
     args = ap.parse_args()
     n_list = [int(x) for x in args.n_train_list.split(",")]
 
     df = load_interactions(args.data_dir).dropna(subset=CORE7 + ["overall"])
     fm = load_features(args.features)
     df = df[df["stimulus_id"].astype(str).isin(fm)]
-    folds = make_user_folds(df, seed=args.seed)
+    # ใช้ user split จาก Dataset/split/v3_fold*/ (เดียวกับ repo XPASS-Simple ของพี่)
+    # เพื่อให้ fold เทียบกับผล ICI/MIR ได้ตรงๆ
+    # Dataset/split/ เป็น sibling ของ Dataset/maked/ (args.data_dir) ไม่ใช่ลูกของมัน
+    dataset_root = Path(args.data_dir).resolve().parent
+    folds = load_official_folds(dataset_root)
 
     per_user_rows = []
     for fi, fold in enumerate(folds):
@@ -185,14 +191,18 @@ def main():
         print(f"fold {fi} เสร็จ ({len(per_user_rows)} rows สะสม)")
 
     pu = pd.DataFrame(per_user_rows)
-    pu.to_csv("exp1_per_user.csv", index=False)
+    out_dir = Path("output")
+    out_dir.mkdir(exist_ok=True)
+    pu_path = out_dir / f"{args.out_prefix}_per_user.csv"
+    pu.to_csv(pu_path, index=False)
 
     # ตารางหลัก: เฉลี่ยข้าม user (แต่ละ user นับครั้งเดียวเพราะ folds partition)
     summary = (pu.groupby(["setting", "n_train", "domain"])
                  .agg(CCC=("ccc", "mean"), CCC_std=("ccc", "std"),
                       SCC=("scc", "mean"), n=("ccc", "size"))
                  .reset_index())
-    summary.to_csv("exp1_summary.csv", index=False)
+    sum_path = out_dir / f"{args.out_prefix}_summary.csv"
+    summary.to_csv(sum_path, index=False)
 
     for n_tr in n_list:
         s = summary[summary["n_train"] == n_tr]
@@ -207,7 +217,7 @@ def main():
     print("\nemo_r (Delta) เฉลี่ย:",
           f"{pu.drop_duplicates(['user_id','domain','n_train'])['emo_r_delta'].mean():.3f}")
     print("จุดอ้างอิง paper: ICI CCC — art .493 / fashion .319 / landscape .458 / avg .423")
-    print("\nไฟล์ผล: exp1_summary.csv (ตาราง), exp1_per_user.csv (สำหรับ paired stats)")
+    print(f"\nFiles: {sum_path}  {pu_path}")
 
 
 if __name__ == "__main__":
