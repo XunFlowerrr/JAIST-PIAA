@@ -11,3 +11,9 @@ wheels/
 
 /Dataset
 /MIR_finetune_models
+
+# feature files (ใหญ่ — สร้างใหม่ได้จากสคริปต์ / ส่งผ่าน Drive)
+*.npz
+# logs / stray run artifacts
+output/*.log
+output/*.err

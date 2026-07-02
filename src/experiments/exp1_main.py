@@ -35,7 +35,7 @@ from sklearn.model_selection import KFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data.xpass_loader import (EMOTION_COLS, load_interactions,
-                               load_official_folds, split_target_user)
+                               load_official_folds, load_piaa_image_splits)
 
 CORE7 = [c for c in EMOTION_COLS if c not in ("like", "beautiful")]
 ALPHAS = np.logspace(-2, 3, 11)
@@ -87,14 +87,18 @@ def fit_shared_emotion_model(df_general, fm):
     return m
 
 
-def eval_user(df_u, fm, shared, n_train, seed):
+def eval_user(df_u, fm, shared, train_ids, test_ids, n_train, seed):
     """ประเมิน 6 conditions ของ user เดียว ที่ support size = n_train
-    test set คงที่ (50 รูปเดิม) ทุก n_train เพื่อเทียบ learning curve ได้ตรงๆ"""
-    parts = split_target_user(df_u, n_train=100, n_test=50, seed=seed)
-    tr_pool, te = parts["train"], parts["test"]
-    if len(tr_pool) < 100 or len(te) < 20:
+    ใช้ภาพ train/test เจาะจงจาก PIAA split ของพี่ (ชุดเดียวกับ ICI/MIR)
+    → เทียบ Ridge กับ ICI/MIR ได้ apples-to-apples
+    test set คงที่ (50 รูป) ทุก n_train เพื่อเทียบ learning curve ได้ตรง"""
+    dfi = df_u.set_index(df_u["stimulus_id"].astype(str))
+    tr_ids = [s for s in train_ids if s in dfi.index]   # คงลำดับตาม train_PIAA.txt
+    te_ids = [s for s in test_ids if s in dfi.index]
+    if len(tr_ids) < n_train or len(te_ids) < 20:
         return None
-    tr = tr_pool.iloc[:n_train]                      # subsample จาก pool เดิม
+    tr = dfi.loc[tr_ids[:n_train]]                       # subsample N รูปแรก
+    te = dfi.loc[te_ids]
 
     Xtr, Xte = X_of(tr, fm), X_of(te, fm)
     ytr = tr["overall"].to_numpy(float)
@@ -162,11 +166,14 @@ def main():
     df = load_interactions(args.data_dir).dropna(subset=CORE7 + ["overall"])
     fm = load_features(args.features)
     df = df[df["stimulus_id"].astype(str).isin(fm)]
-    # ใช้ user split จาก Dataset/split/v3_fold*/ (เดียวกับ repo XPASS-Simple ของพี่)
-    # เพื่อให้ fold เทียบกับผล ICI/MIR ได้ตรงๆ
+    # ใช้ user split + per-user image split จาก Dataset/split/v3_fold*/
+    # (ภาพชุดเดียวกับ ICI/MIR ของพี่ → เทียบ apples-to-apples ได้)
     # Dataset/split/ เป็น sibling ของ Dataset/maked/ (args.data_dir) ไม่ใช่ลูกของมัน
     dataset_root = Path(args.data_dir).resolve().parent
     folds = load_official_folds(dataset_root)
+    sf2sid = dict(zip(df["sample_file"].astype(str),
+                      df["stimulus_id"].astype(str)))
+    piaa_splits = load_piaa_image_splits(dataset_root, sf2sid)
 
     per_user_rows = []
     for fi, fold in enumerate(folds):
@@ -174,10 +181,15 @@ def main():
             sub = df[df["domain"] == dom]
             shared = fit_shared_emotion_model(
                 sub[sub["user_id"].isin(fold["general"])], fm)
+            splits_dom = piaa_splits[fi].get(dom, {})
             for uid in fold["target"]:
+                su = splits_dom.get(uid)
+                if su is None:
+                    continue
                 df_u = sub[sub["user_id"] == uid]
                 for n_tr in n_list:
-                    r = eval_user(df_u, fm, shared, n_tr, args.seed)
+                    r = eval_user(df_u, fm, shared,
+                                  su["train"], su["test"], n_tr, args.seed)
                     if r is None:
                         continue
                     emo_r = r.pop("_emo_r_delta")
@@ -191,7 +203,9 @@ def main():
         print(f"fold {fi} เสร็จ ({len(per_user_rows)} rows สะสม)")
 
     pu = pd.DataFrame(per_user_rows)
-    out_dir = Path("output")
+    # เขียนไปที่ <project_root>/output เสมอ (ไม่ขึ้นกับ CWD)
+    # กันเคสรันแบบ detached ที่ CWD ไม่ใช่ project root แล้วผลตกผิดที่
+    out_dir = Path(__file__).resolve().parents[2] / "output"
     out_dir.mkdir(exist_ok=True)
     pu_path = out_dir / f"{args.out_prefix}_per_user.csv"
     pu.to_csv(pu_path, index=False)

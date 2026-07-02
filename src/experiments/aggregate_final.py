@@ -89,8 +89,9 @@ def pivot_table(summary: pd.DataFrame, metric="CCC") -> pd.DataFrame:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reports", default="",
-                    help="XPASS-Simple reports/exp โฟลเดอร์ (ถ้าไม่มีให้ว่าง)")
+    ap.add_argument("--reports",
+                    default=r"D:\PINWA\PROJECT\XPASS-Simple\reports\exp",
+                    help="XPASS-Simple reports/exp โฟลเดอร์ (ICI/MIR JSON); ว่าง = ข้าม")
     ap.add_argument("--exp1_csv", default="output/exp1_summary.csv")
     ap.add_argument("--exp1_qwen2_csv", default="")
     args = ap.parse_args()
@@ -117,7 +118,7 @@ def main():
     combined = pd.concat(frames, ignore_index=True)
 
     summary = summarize(combined)
-    out_path = Path("output/final_comparison.csv")
+    out_path = Path(__file__).resolve().parents[2] / "output" / "final_comparison.csv"
     out_path.parent.mkdir(exist_ok=True)
     summary.to_csv(out_path, index=False)
 
