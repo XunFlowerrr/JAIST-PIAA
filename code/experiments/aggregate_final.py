@@ -89,13 +89,18 @@ def pivot_table(summary: pd.DataFrame, metric="CCC") -> pd.DataFrame:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reports", default="XPASS-Simple/reports/exp")
+    ap.add_argument("--reports", default="",
+                    help="XPASS-Simple reports/exp โฟลเดอร์ (ถ้าไม่มีให้ว่าง)")
     ap.add_argument("--exp1_csv", default="output/exp1_summary.csv")
     ap.add_argument("--exp1_qwen2_csv", default="")
     args = ap.parse_args()
 
-    # ICI + MIR
-    df_xpass = load_xpass_simple_results(args.reports)
+    # ICI + MIR (optional — XPASS-Simple อาจย้ายออกไปแล้ว)
+    df_xpass = pd.DataFrame()
+    if args.reports and Path(args.reports).exists():
+        df_xpass = load_xpass_simple_results(args.reports)
+    else:
+        print(f"(--reports not set or not found, skipping ICI/MIR)")
 
     # Ridge-CLIP (Direct + Hybrid)
     df_clip = load_ridge_results(args.exp1_csv, "Ridge-CLIP",

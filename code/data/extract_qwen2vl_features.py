@@ -73,7 +73,9 @@ def main():
         device_map=device,
     ).eval()
     processor = AutoProcessor.from_pretrained(args.model)
-    print("Model loaded.")
+    # transformers 5.x: visual encoder ย้ายไปอยู่ใน model.model.visual
+    visual_enc = model.model.visual
+    print(f"Model loaded. Visual encoder: {type(visual_enc).__name__}")
 
     # Build stimulus → path lookup
     df = pd.read_csv(args.ratings_csv)
@@ -121,23 +123,26 @@ def main():
         pixel_values = inputs["pixel_values"].to(dtype)
         grid_thw = inputs.get("image_grid_thw")
 
-        # model.visual() → merged patch embeddings [total_tokens, hidden_dim]
-        visual_feats = model.visual(pixel_values, grid_thw=grid_thw)
+        # visual_enc() → BaseModelOutputWithPooling
+        #   .last_hidden_state : [total_raw_patches, 1280]  (ViT output)
+        #   .pooler_output     : [total_merged_tokens, 1536] (merged + projected ← ใช้อันนี้)
+        out = visual_enc(pixel_values, grid_thw=grid_thw)
+        merged = out.pooler_output  # [total_merged_tokens, 1536]
 
-        # Split per image by token count and mean-pool
+        # คำนวณจำนวน merged tokens ต่อ image จาก grid_thw
+        # raw tokens per image = T*H*W, merged = raw / merge_size^2
+        # หา merge_size^2 จาก ratio ของ raw_total vs merged_total
         if grid_thw is not None:
-            merge_size = getattr(model.visual, "spatial_merge_size", 2)
-            tokens_per_img = [
-                int(g[0] * g[1] * g[2]) // (merge_size * merge_size)
-                for g in grid_thw
-            ]
-            splits = torch.split(visual_feats, tokens_per_img, dim=0)
+            raw_per_img = [int(g[0] * g[1] * g[2]) for g in grid_thw]
+            raw_total = sum(raw_per_img)
+            ratio = raw_total // merged.shape[0]   # = merge_size^2 (4 ถ้า merge_size=2)
+            tokens_per_img = [r // ratio for r in raw_per_img]
         else:
-            splits = visual_feats.chunk(len(imgs), dim=0)
+            tokens_per_img = [merged.shape[0] // len(imgs)] * len(imgs)
 
-        for split in splits:
-            pooled = split.float().mean(dim=0)       # [hidden_dim]
-            pooled = pooled / pooled.norm()            # L2-normalize
+        for split in torch.split(merged, tokens_per_img, dim=0):
+            pooled = split.float().mean(dim=0)   # [1536]
+            pooled = pooled / pooled.norm()       # L2-normalize
             all_feats.append(pooled.cpu().numpy())
 
     features = np.stack(all_feats, axis=0).astype(np.float32)
