@@ -257,6 +257,49 @@ def load_official_folds(data_dir, n_folds: int = 5, genre: str = "art",
     return folds
 
 
+def load_piaa_image_splits(data_dir, sample_file_to_sid, n_folds: int = 5,
+                           version_prefix: str = "v3"):
+    """อ่าน per-user train/test IMAGE split ของ PIAA finetune
+    (train_PIAA.txt / test_PIAA.txt) — ภาพชุดเดียวกับที่ ICI/MIR ของพี่ใช้
+    เพื่อให้ Ridge baseline เทียบกับ ICI/MIR ได้แบบ apples-to-apples
+
+    แต่ละบรรทัดในไฟล์ format: user_id<TAB>sample_file
+    map sample_file -> stimulus_id ผ่าน sample_file_to_sid (1:1, verify แล้ว 100%)
+
+    domain ในโค้ดเราใช้ art/fashion/landscape แต่โฟลเดอร์ split ใช้ art/fashion/scenery
+    → map landscape -> scenery ตอนอ่าน path
+
+    คืนค่า: dict[fold_idx][domain][user_id] = {"train": [sid...], "test": [sid...]}
+      - fold_idx เป็น 0-based (ให้ตรงกับ enumerate(folds) ใน exp1_main)
+      - sid เป็น str (คีย์เดียวกับ feature map)
+      - ลำดับใน train คงตาม train_PIAA.txt → subsample [:n_train] ได้ deterministic
+    """
+    data_dir = Path(data_dir)
+    dir_of = {"art": "art", "fashion": "fashion", "landscape": "scenery"}
+    out = {}
+    for i in range(1, n_folds + 1):
+        fi = i - 1
+        out[fi] = {}
+        for domain, dname in dir_of.items():
+            fold_dir = data_dir / "split" / f"{version_prefix}_fold{i}" / dname
+            per_user = {}
+            for split_name, fname in (("train", "train_PIAA.txt"),
+                                      ("test", "test_PIAA.txt")):
+                with open(fold_dir / fname, encoding="utf-8") as f:
+                    for line in f:
+                        if not line.strip():
+                            continue
+                        uid_str, sf = line.rstrip("\n").split("\t")
+                        sid = sample_file_to_sid.get(sf)
+                        if sid is None:
+                            continue  # ภาพไม่มีใน ratings/features → ข้าม
+                        per_user.setdefault(
+                            int(uid_str), {"train": [], "test": []}
+                        )[split_name].append(sid)
+            out[fi][domain] = per_user
+    return out
+
+
 def split_target_user(df_user: pd.DataFrame, n_train: int = 100,
                       n_test: int = 50, seed: int = 42):
     """แบ่งข้อมูลของ target user 1 คน (ภายใน 1 domain):
