@@ -32,13 +32,22 @@ output: <out>.npz มี keys
     --model Qwen/Qwen3-VL-4B-Instruct
 """
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
 from PIL import Image
+from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
+
+# กัน UnicodeEncodeError / mojibake ตอนพิมพ์ไทยลง console ที่ไม่ใช่ UTF-8
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except (AttributeError, ValueError):
+    pass
 
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 PROMPT = "Assess the aesthetics of this image."
@@ -78,6 +87,61 @@ def find_image_token_id(model, processor) -> int:
     raise RuntimeError("หา image_token_id ไม่เจอ — ตรวจ model/processor")
 
 
+def disable_lm_head(model) -> bool:
+    """แทน lm_head ด้วย Identity เพื่อข้าม matmul → vocab (~150k) ที่เราไม่ใช้
+
+    เราเก็บ hidden_states ซึ่งอยู่ **ก่อน** lm_head อยู่แล้ว → ค่า feature ไม่เปลี่ยน
+    แค่ตัดงานคำนวณ logits (ที่โยนทิ้งทุกครั้ง) ออก → เร็วขึ้น + ประหยัด VRAM
+
+    คืน True ถ้าแทนสำเร็จ; ถ้าหา lm_head ไม่เจอคืน False (ไม่ทำอะไร รันปกติ)
+    """
+    for owner in (model, getattr(model, "model", None)):
+        if owner is not None and isinstance(getattr(owner, "lm_head", None), torch.nn.Module):
+            owner.lm_head = torch.nn.Identity()
+            return True
+    return False
+
+
+class VLMInputDataset(Dataset):
+    """โหลดรูป + preprocess (chat template/tokenize/normalize) บน CPU worker
+    คืน (stimulus_id, BatchFeature) พร้อมป้อน GPU
+
+    DataLoader จะให้ worker เตรียมรูปถัดๆไปไว้ล่วงหน้า **ระหว่างที่ GPU forward
+    รูปปัจจุบัน** → GPU ไม่ต้องรอ disk I/O + decode + preprocess = util เต็มตลอด
+    """
+
+    def __init__(self, paths, stim_ids, model_id, prompt):
+        self.paths = paths
+        self.stim_ids = stim_ids
+        self.model_id = model_id
+        self.prompt = prompt
+        self._proc = None  # lazy: สร้าง 1 ครั้งต่อ worker (ไม่ต้อง pickle ข้าม process)
+
+    def _processor(self):
+        if self._proc is None:
+            from transformers import AutoProcessor
+            self._proc = AutoProcessor.from_pretrained(self.model_id)
+        return self._proc
+
+    def __len__(self):
+        return len(self.paths)
+
+    def __getitem__(self, i):
+        proc = self._processor()
+        img = Image.open(self.paths[i]).convert("RGB")
+        msg = [{"role": "user", "content": [
+            {"type": "image"}, {"type": "text", "text": self.prompt}]}]
+        text = proc.apply_chat_template(
+            msg, tokenize=False, add_generation_prompt=True)
+        inp = proc(text=[text], images=[img], return_tensors="pt")
+        return self.stim_ids[i], inp
+
+
+def _collate_single(batch):
+    """batch_size=1 → คืน item เดียวตรงๆ ไม่ pad/stack (คง numerics เดิมเป๊ะ)"""
+    return batch[0]
+
+
 @torch.no_grad()
 def main():
     ap = argparse.ArgumentParser()
@@ -88,6 +152,14 @@ def main():
     ap.add_argument("--prompt", default=PROMPT)
     ap.add_argument("--save_layers", default="all",
                     help='"all" หรือ list เช่น "10,12,15,18,20"')
+    ap.add_argument("--workers", type=int, default=4,
+                    help="จำนวน CPU worker prefetch รูป (0=ปิด prefetch, รันใน main)")
+    ap.add_argument("--prefetch", type=int, default=4,
+                    help="prefetch_factor ต่อ worker (buffer ยิ่งลึก GPU ยิ่งไม่หิว แต่กิน RAM)")
+    ap.add_argument("--keep_lm_head", action="store_true",
+                    help="เก็บ lm_head ไว้ คำนวณ logits→vocab ตามปกติ. "
+                         "default=off คือแทน lm_head ด้วย Identity เพื่อข้าม logits ที่ไม่ใช้ "
+                         "(ผลไม่เปลี่ยน เพราะเก็บ hidden_states ก่อน lm_head; เร็วขึ้น+ประหยัด VRAM)")
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -105,6 +177,13 @@ def main():
     processor = AutoProcessor.from_pretrained(args.model)
     img_token_id = find_image_token_id(model, processor)
     print(f"Model loaded. image_token_id={img_token_id}")
+
+    if args.keep_lm_head:
+        print("lm_head: เก็บไว้ตามปกติ (--keep_lm_head)")
+    else:
+        ok = disable_lm_head(model)
+        print("lm_head: " + ("✓ แทนด้วย Identity แล้ว (ข้าม logits — default)"
+                             if ok else "✗ หาไม่เจอ — รันปกติ"))
 
     # stimulus → path lookup (map ผ่าน sample_file, 1:1 กับ stimulus_id)
     df = pd.read_csv(args.ratings_csv)
@@ -126,18 +205,24 @@ def main():
     want_layers = None if args.save_layers.strip() == "all" \
         else [int(x) for x in args.save_layers.split(",")]
 
-    LT_all, LV_all = [], []
+    # DataLoader = pipeline: worker เตรียมรูปล่วงหน้าใน buffer ระหว่าง GPU ยัง forward
+    ds = VLMInputDataset(paths, stim_ids, args.model, args.prompt)
+    loader = DataLoader(
+        ds, batch_size=1, shuffle=False,          # คง order + numerics เดิม
+        num_workers=args.workers,
+        collate_fn=_collate_single,
+        prefetch_factor=(args.prefetch if args.workers > 0 else None),
+        persistent_workers=(args.workers > 0),
+    )
+    print(f"prefetch: workers={args.workers} prefetch_factor={args.prefetch} "
+          f"(buffer ≈ {args.workers * args.prefetch} รูป)")
+
+    LT_all, LV_all, stim_out = [], [], []
     layers_idx = None
-    for p in tqdm(paths):
-        img = Image.open(p).convert("RGB")
-        msg = [{"role": "user", "content": [
-            {"type": "image"}, {"type": "text", "text": args.prompt}]}]
-        text = processor.apply_chat_template(
-            msg, tokenize=False, add_generation_prompt=True)
-        inp = processor(text=[text], images=[img],
-                        return_tensors="pt").to(device)
+    for stim_id, inp in tqdm(loader, total=len(ds)):
+        inp = inp.to(device)                          # ย้าย tensors ที่ worker เตรียมไว้ → GPU
         out = model(**inp, output_hidden_states=True, return_dict=True)
-        hs = out.hidden_states                       # tuple len = n_layers+1
+        hs = out.hidden_states                        # tuple len = n_layers+1
 
         if layers_idx is None:
             layers_idx = list(range(len(hs))) if want_layers is None \
@@ -157,11 +242,12 @@ def main():
             lv_layers.append(h[img_mask].mean(0).cpu().numpy())
         LT_all.append(np.stack(lt_layers))           # [n_layers, H]
         LV_all.append(np.stack(lv_layers))
+        stim_out.append(stim_id)                      # order-safe (ตรงกับ LT/LV)
 
     LT = np.stack(LT_all).astype(np.float16)          # [N, n_layers, H]
     LV = np.stack(LV_all).astype(np.float16)
     np.savez_compressed(args.out,
-                        stimulus_ids=np.array(stim_ids),
+                        stimulus_ids=np.array(stim_out),
                         layers=np.array(layers_idx),
                         LT=LT, LV=LV)
     size_gb = (LT.nbytes + LV.nbytes) / 1e9
