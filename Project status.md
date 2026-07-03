@@ -11,7 +11,31 @@
 | exp0 | GT emotions (9 ตัว) → ridge → overall score | full9=0.833, core7(ตัด like/beautiful)=0.720 |
 | exp05 | decompose: personal vs shared(LOO population) emotion | P-oracle=0.720, S-oracle=0.328, S-global=0.278 |
 | exp075 | pilot 1 fold: CLIP features → 4 conditions | Direct=0.285, Pop-emo=0.314, Pers-emo=0.328, Delta=0.373 |
-| exp1 | full 5-fold, 6 conditions, support sweep 10/25/50/100 | **กำลังรัน / รอผล** |
+| exp1 | full 5-fold, 6 conditions, support sweep 10/25/50/100 | **เสร็จ** (fair split: CLIP-Hybrid=0.339, Qwen2-Hybrid=0.335, ICI=0.409, MIR=0.411, P-oracle=0.724) |
+
+## สถานะล่าสุด (session 2026-07-02)
+- **exp1 บน fair split**: exp1_main อ่าน per-user train_PIAA/test_PIAA ของพี่ (ภาพชุดเดียวกับ ICI/MIR) → apples-to-apples. ผลใน `output/final_comparison.csv`
+- **Wilcoxon Hybrid vs Direct**: emotion-mediation ชนะ *** (p<.001) ทุก domain ที่ support≥25; median Δ +0.04 CCC; Qwen2 ได้ประโยชน์มากกว่า CLIP → robust ข้าม backbone. ผลใน `output/wilcoxon_*.csv`
+- **Qwen2 (vision-encoder) ≈ CLIP** ไม่ดีกว่า → เพราะยังไม่ตรงเปเปอร์ Ryu&Yanaka
+- **VLM extraction ตามเปเปอร์**: `src/data/extract_vlm_features.py` (Qwen3-VL, LT15, avg-pool, prompt "Assess the aesthetics of this image.", เก็บทุก layer) + push GitHub + คู่มือ `RUN_VLM_EXTRACTION.md`
+
+## VLM vs CLIP (session 2026-07-03) — vlm_features.npz จาก Qwen3-VL 8B (เพื่อนรัน RTX 5090)
+- **แก้สำคัญ**: exp1_main ตอนนี้ dedup rating ซ้ำ test-retest (~5%, ทุก user) → 100/50 unique เป๊ะ; `new_ridge` = **StandardScaler+RidgeCV** (VLM 4096-dim ถ้าไม่ scale CCC พังเหลือ 0.006)
+- Layer sweep (`vlm_layer_sweep.py`): **LT (text tokens) > LV (image tokens)** ทุก layer; LT flat ~0.376 CCC layer 15-35; LT15 (เปเปอร์) = 0.376 ≈ best → ตรงเปเปอร์
+- **ตารางรวม `output/master_comparison.csv` (n=100, CCC / SROCC):**
+
+| backbone | Direct | Hybrid (emotion-med) |
+|---|---|---|
+| CLIP | 0.293 / 0.399 | 0.366 / 0.425 |
+| Qwen2-vision | 0.321 / 0.386 | 0.357 / 0.393 |
+| **VLM-LT15 (Qwen3-8B)** | **0.376** / 0.413 | **0.382** / 0.404 |
+| ICI (personalized) | – | 0.414 / 0.457 |
+| MIR (personalized) | – | 0.420 / 0.459 |
+| P-oracle (ceiling) | | 0.725 / 0.759 |
+
+- **Key finding (publishable)**: VLM Direct (0.376) ≈ CLIP Hybrid (0.366) — VLM ฝัง aesthetic-emotion signal ไว้ในตัวแล้ว. emotion-mediation ช่วย CLIP มหาศาล (Wilcoxon r=0.82, +0.073 CCC) แต่ช่วย VLM แทบไม่ได้ (r=0.19, +0.006) → **สองวิธี redundant กัน** (คนละเส้นทางสู่สัญญาณเดียวกัน). ตัดสิน task4 = **POSITIVE** (VLM ดีกว่า CLIP >0.02) แต่ gap หด เมื่อ CLIP มี emotion-mediation
+- ICI/MIR (personalized เต็ม) ยังนำ (~0.41-0.42) แต่ VLM-Hybrid (0.382) ใกล้ + เรียบง่ายกว่ามาก
+- ค้าง: **task5 fine-tune** (population emotion regression) — รอผู้ใช้ตัดสินว่าคุ้มไหม
 
 ## Key finding
 gap ใหญ่ P-oracle(0.72) vs S-oracle(0.33) = personalization มาจาก

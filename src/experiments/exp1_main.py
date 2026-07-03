@@ -32,6 +32,8 @@ import pandas as pd
 from scipy.stats import spearmanr
 from sklearn.linear_model import RidgeCV
 from sklearn.model_selection import KFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data.xpass_loader import (EMOTION_COLS, load_interactions,
@@ -55,7 +57,9 @@ def scc(y_true, y_pred):
 
 
 def new_ridge():
-    return RidgeCV(alphas=ALPHAS)
+    # StandardScaler + RidgeCV (ตาม Ryu&Yanaka) — จำเป็นสำหรับ feature มิติสูง
+    # เช่น VLM 4096-dim (ถ้าไม่ scale RidgeCV shrink หนักจน CCC พัง); CLIP แทบไม่ต่าง
+    return make_pipeline(StandardScaler(), RidgeCV(alphas=ALPHAS))
 
 
 def cross_fit(X, Y, n_splits=5, seed=0):
@@ -92,15 +96,18 @@ def eval_user(df_u, fm, shared, train_ids, test_ids, n_train, seed):
     ใช้ภาพ train/test เจาะจงจาก PIAA split ของพี่ (ชุดเดียวกับ ICI/MIR)
     → เทียบ Ridge กับ ICI/MIR ได้ apples-to-apples
     test set คงที่ (50 รูป) ทุก n_train เพื่อเทียบ learning curve ได้ตรง"""
-    dfi = df_u.set_index(df_u["stimulus_id"].astype(str))
-    tr_ids = [s for s in train_ids if s in dfi.index]   # คงลำดับตาม train_PIAA.txt
-    te_ids = [s for s in test_ids if s in dfi.index]
-    if len(tr_ids) < n_train or len(te_ids) < 20:
+    # dedup: 1 แถวต่อ stimulus (เฉลี่ย rating ซ้ำ test-retest ~5% ของข้อมูล)
+    # → ได้ 100/50 unique เป๊ะ ตรง protocol เปเปอร์ (เดิม set_index ทำให้ dup ปนเข้ามา)
+    agg = df_u.groupby(df_u["stimulus_id"].astype(str))[["overall"] + CORE7].mean()
+    tr_avail = [s for s in train_ids if s in agg.index]  # คงลำดับตาม train_PIAA.txt
+    te_ids = [s for s in test_ids if s in agg.index]
+    if len(tr_avail) < n_train or len(te_ids) < 20:
         return None
-    tr = dfi.loc[tr_ids[:n_train]]                       # subsample N รูปแรก
-    te = dfi.loc[te_ids]
+    tr_ids = tr_avail[:n_train]                          # subsample N รูปแรก
+    tr, te = agg.loc[tr_ids], agg.loc[te_ids]
 
-    Xtr, Xte = X_of(tr, fm), X_of(te, fm)
+    Xtr = np.stack([fm[s] for s in tr_ids])
+    Xte = np.stack([fm[s] for s in te_ids])
     ytr = tr["overall"].to_numpy(float)
     yte = te["overall"].to_numpy(float)
     Etr = tr[CORE7].to_numpy(float)
