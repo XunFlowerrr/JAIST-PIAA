@@ -46,6 +46,13 @@
   - mediation gain: frozen 0.073 → ft-emo 0.014 / ft-ovr 0.019 → VLM 0.006 (redundancy สม่ำเสมอ)
   - ไฟล์: `output/master_comparison.csv`, `output/exp1_ftpf_{ovr,emo}_*`
 
+## Noise-ceiling analysis (2026-07-04) — ใช้ rating ซ้ำ 4,509 คู่ (test-retest)
+- **overall score test-retest CCC = 0.693** (SROCC 0.684; ให้คะแนนเดิมเป๊ะแค่ 44%, ±1 = 84%)
+- **P-oracle (0.725) > test-retest (0.693)** → oracle เฟ้อจาก shared same-session variance (อารมณ์+คะแนนถูกถามพร้อมกัน แชร์ mood/noise ชั่วขณะ) — เพดานที่แฟร์จริงต่ำกว่า 0.725
+- emotions test-retest CCC เฉลี่ย 0.62 (0.58-0.67) — ตัวอารมณ์เองก็ noisy
+- **คอขวดจริง: emotion prediction r = 0.27** (Delta, n=100) ขณะที่ GT emotions→score ได้ 0.72
+- mediation gain โตตาม support: n=10 +0.007 → n=100 +0.071 (ต้องมีข้อมูลพอถึงเรียน residual ได้)
+
 ## Key finding
 gap ใหญ่ P-oracle(0.72) vs S-oracle(0.33) = personalization มาจาก
 "การรับรู้อารมณ์เฉพาะตัว" มากกว่า "การให้น้ำหนักอารมณ์ต่างกัน"
