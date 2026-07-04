@@ -35,7 +35,12 @@
 
 - **Key finding (publishable)**: VLM Direct (0.376) ≈ CLIP Hybrid (0.366) — VLM ฝัง aesthetic-emotion signal ไว้ในตัวแล้ว. emotion-mediation ช่วย CLIP มหาศาล (Wilcoxon r=0.82, +0.073 CCC) แต่ช่วย VLM แทบไม่ได้ (r=0.19, +0.006) → **สองวิธี redundant กัน** (คนละเส้นทางสู่สัญญาณเดียวกัน). ตัดสิน task4 = **POSITIVE** (VLM ดีกว่า CLIP >0.02) แต่ gap หด เมื่อ CLIP มี emotion-mediation
 - ICI/MIR (personalized เต็ม) ยังนำ (~0.41-0.42) แต่ VLM-Hybrid (0.382) ใกล้ + เรียบง่ายกว่ามาก
-- ค้าง: **task5 fine-tune** (population emotion regression) — รอผู้ใช้ตัดสินว่าคุ้มไหม
+## Fine-tune CLIP (session 2026-07-04) — leakage-free per-fold
+- **leak ablation**: global screen เฟ้อ ~0.09 CCC (target เฉลี่ยรวม test users) → ทำ per-fold ใหม่ (target = general users เท่านั้น, เทรน GIAA images ตาม protocol พี่)
+- **ผล rigorous (n=100 CCC): CLIP-ft overall Direct 0.368 / Hybrid 0.387** (vs screen 0.462/0.477)
+- **redundancy pattern สะอาดมาก** — emotion-mediation gain (Hybrid−Direct): frozen 0.073 → CLIP-ft 0.019 → VLM 0.006 (monotonic ↓ เมื่อ backbone aesthetic-aware ขึ้น)
+- backbone converge: CLIP-ft 0.387 ≈ VLM 0.382 (คนละวิธีอัด aesthetic signal เข้า backbone) ทั้งคู่ยังต่ำกว่า ICI/MIR 0.41-0.42
+- ยังรัน: CLIP-ft **emotion** per-fold (อีก ~2 ชม.) `output/master_comparison.csv`, `output/exp1_ftpf_ovr_*`
 
 ## Key finding
 gap ใหญ่ P-oracle(0.72) vs S-oracle(0.33) = personalization มาจาก
