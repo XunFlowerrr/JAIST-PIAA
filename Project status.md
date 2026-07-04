@@ -40,7 +40,11 @@
 - **ผล rigorous (n=100 CCC): CLIP-ft overall Direct 0.368 / Hybrid 0.387** (vs screen 0.462/0.477)
 - **redundancy pattern สะอาดมาก** — emotion-mediation gain (Hybrid−Direct): frozen 0.073 → CLIP-ft 0.019 → VLM 0.006 (monotonic ↓ เมื่อ backbone aesthetic-aware ขึ้น)
 - backbone converge: CLIP-ft 0.387 ≈ VLM 0.382 (คนละวิธีอัด aesthetic signal เข้า backbone) ทั้งคู่ยังต่ำกว่า ICI/MIR 0.41-0.42
-- ยังรัน: CLIP-ft **emotion** per-fold (อีก ~2 ชม.) `output/master_comparison.csv`, `output/exp1_ftpf_ovr_*`
+- **ครบแล้ว (final rigorous, n=100 CCC Hybrid):** CLIP-ft **emotion 0.400** > CLIP-ft overall 0.387 > VLM 0.382 > frozen 0.366
+  - CLIP-ft emotion = backbone ดีสุดของเรา (SROCC 0.450 สูงกว่าทุกตัว รวม ICI 0.457 เกือบเท่า) — เพราะ backbone ที่เข้ารหัส emotion ช่วย emotion-mediation pathway
+  - ใกล้ ICI/MIR (0.414/0.420) แล้ว gap แค่ ~0.015-0.02 ด้วย feature+Ridge ง่ายๆ
+  - mediation gain: frozen 0.073 → ft-emo 0.014 / ft-ovr 0.019 → VLM 0.006 (redundancy สม่ำเสมอ)
+  - ไฟล์: `output/master_comparison.csv`, `output/exp1_ftpf_{ovr,emo}_*`
 
 ## Key finding
 gap ใหญ่ P-oracle(0.72) vs S-oracle(0.33) = personalization มาจาก
