@@ -53,6 +53,14 @@
 - **คอขวดจริง: emotion prediction r = 0.27** (Delta, n=100) ขณะที่ GT emotions→score ได้ 0.72
 - mediation gain โตตาม support: n=10 +0.007 → n=100 +0.071 (ต้องมีข้อมูลพอถึงเรียน residual ได้)
 
+## Exp2: Trait-conditioned mediation (2026-07-05) — NEGATIVE finding ที่แข็งแรง
+- ไอเดีย: เรียนจาก general users 104 คนว่า traits (115d เดียวกับ MIR/ICI) ปรับอารมณ์จากประชากรยังไง → zero-shot personalization
+- **รอบแรก (RidgeCV LOO ระดับแถว) = บั๊ก**: alpha เล็กเกิน → memorize user → Trait-zero 0.124 แย่กว่า Pop-zero 0.314 (บทเรียน: CV ต้อง group ตาม user)
+- **รอบสอง (GroupKFold ตาม user + PCA-20)**: CV เลือก alpha 1e6-1e7 (shrink สุด) ทุก fold-domain = **ข้อมูล traits ไม่มี signal ข้าม user เลย** → Trait-Delta ≡ Delta, Trait-Hybrid ≡ Hybrid เป๊ะ; Trait-zero 0.231 < Pop-zero 0.314 (สูตรส่วนตัวจาก traits แพ้สูตรประชากร)
+- **สรุป: individual emotion perception ทำนายจาก demographic/interest/VAIAK traits ไม่ได้ — ต้องวัดจาก rating ของคนนั้นเอง** สอดคล้อง RQ3 (correlation อ่อน) และ ICI/MIR ที่ใช้ traits ก็นำเราแค่ ~0.015
+- **Practical finding**: Pop-zero (0.314) ชนะ Hybrid n=10 (0.201) และ ≈ n=25 (0.311) → cold-start ต่ำกว่า ~25-50 ภาพ ใช้สูตรประชากรดีกว่า personalize
+- ไฟล์: `output/exp2_trait_{summary,per_user}.csv`, `src/experiments/exp2_trait_mediation.py`, `src/data/build_traits.py`, `traits.npz`
+
 ## Key finding
 gap ใหญ่ P-oracle(0.72) vs S-oracle(0.33) = personalization มาจาก
 "การรับรู้อารมณ์เฉพาะตัว" มากกว่า "การให้น้ำหนักอารมณ์ต่างกัน"
