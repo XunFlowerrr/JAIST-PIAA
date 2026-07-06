@@ -1,0 +1,5 @@
+backbone,scaler,CCC,SROCC
+Qwen3-VL-8B LT15,L2-norm,0.0056,0.3849
+Qwen3-VL-8B LT15,StandardScaler,0.3756,0.4126
+CLIP (512d),L2-norm,0.3006,0.4133
+CLIP (512d),StandardScaler,0.2927,0.3994
