@@ -42,7 +42,11 @@
 - backbone converge: CLIP-ft 0.387 ≈ VLM 0.382 (คนละวิธีอัด aesthetic signal เข้า backbone) ทั้งคู่ยังต่ำกว่า ICI/MIR 0.41-0.42
 - **ครบแล้ว (final rigorous, n=100 CCC Hybrid):** CLIP-ft **emotion 0.400** > CLIP-ft overall 0.387 > VLM 0.382 > frozen 0.366
   - CLIP-ft emotion = backbone ดีสุดของเรา (SROCC 0.450 สูงกว่าทุกตัว รวม ICI 0.457 เกือบเท่า) — เพราะ backbone ที่เข้ารหัส emotion ช่วย emotion-mediation pathway
+<<<<<<< HEAD
   - ใกล้ ICI/MIR (0.414/0.420) แล้ว gap แค่ ~0.015-0.02 ด้วย feature+Ridge ง่ายๆ
+=======
+  - ใกล้ ICI/MIR (0.409/0.411 — เฉลี่ย 5 folds ที่ถูกต้อง; เลข 0.414/0.420 ที่เคยพูดมาจากสคริปต์บั๊กที่เก็บแค่ fold ล่าสุด) gap แค่ ~0.01 ด้วย feature+Ridge ง่ายๆ
+>>>>>>> 0e25ae319099b306722a6b9e330aa2e4962281be
   - mediation gain: frozen 0.073 → ft-emo 0.014 / ft-ovr 0.019 → VLM 0.006 (redundancy สม่ำเสมอ)
   - ไฟล์: `output/master_comparison.csv`, `output/exp1_ftpf_{ovr,emo}_*`
 
