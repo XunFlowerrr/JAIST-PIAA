@@ -240,3 +240,27 @@ P-oracle (เพดานอารมณ์)              0.725        0.759
 2. **VLM ฝัง emotion signal มาแล้ว** → Direct ≈ CLIP Hybrid, mediation ซ้ำซ้อน
 3. **Fine-tune backbone ก็ให้ผลเดียวกัน** → ยิ่ง backbone เก่ง mediation ยิ่งช่วยน้อย
 → พิสูจน์ thesis จาก 3 ทิศทางที่สอดคล้องกัน
+
+---
+
+## Emotion-Help Case Analysis (2026-07-07) — "เมื่อไหร่ emotion ช่วย" (สำหรับ ACII)
+เปลี่ยนจาก "รายงานค่าเฉลี่ย +0.073" เป็นเข้าใจกลไก. หน่วย = (fold,domain,user) ที่ n=100,
+delta = Hybrid_CCC − Direct_CCC. ข้อมูล: exp1_per_user.csv (CLIP frozen).
+
+**2.1** 387 units, **91.7% positive** (emotion ช่วย), delta mean +0.073 (−0.072 ถึง +0.259)
+
+**2.2 correlation delta vs feature (Spearman):**
+- **emo_r → delta = +0.30 (p=1e-9)** ← ตัวทำนายแข็งสุด: emotion ช่วยเมื่อทายอารมณ์แม่น (สมมติฐานหลัก ยืนยัน)
+- direct_ccc → delta = +0.17 (p=8e-4) — **ขัดสมมติฐาน** (คาดว่าลบ) → FLAG แล้วตรวจ partial:
+  - partial(delta,direct_ccc | emo_r) = **−0.04** (หายเกลี้ยง) ; partial(delta,emo_r | direct_ccc) = **+0.26** (ยังแข็ง)
+  - emo_r↔direct_ccc = +0.66 → direct_ccc เป็น **confound** ผ่าน emo_r; **emo_r คือกลไกจริงตัวเดียว**
+- rating_var (+0.05), n_unique (+0.00) — ไม่ทำนาย
+
+**2.3 by domain:** landscape +0.084 > art +0.073 > fashion +0.063 ; fashion emo_r ต่ำสุด (0.18)
+→ สอดคล้อง: domain ที่ทายอารมณ์ยาก (fashion) emotion ช่วยน้อยสุด. เชื่อม RQ4 (amused เสถียร 0.57 / nostalgic ผันผวน 0.14)
+
+**2.4 case studies** (emotion_help_case_studies.csv): ภาพที่ emotion ช่วยสุด = fashion ที่ทายอารมณ์เด่นได้;
+ภาพที่ emotion แย่สุด = mean_emo_err สูง (ทายอารมณ์พลาด) → ตอกย้ำกลไก emo_r
+
+**Mechanism สรุป (1 ประโยค):** emotion-mediation ช่วยตามสัดส่วน "ความแม่นการทายอารมณ์" (emo_r) เท่านั้น —
+ไม่เกี่ยวกับความกระจายคะแนนหรือจำนวน rating. Output: emotion_help_{analysis,correlations,by_domain,perimage,case_studies}.csv + hist/scatter PNG
