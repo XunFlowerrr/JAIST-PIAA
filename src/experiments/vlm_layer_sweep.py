@@ -48,6 +48,9 @@ def main():
     ap.add_argument("--n_train", type=int, default=100)
     ap.add_argument("--types", default="LT,LV")
     ap.add_argument("--layers", default="all", help='"all" หรือ "8,12,15,18"')
+    ap.add_argument("--out", default="vlm_layer_sweep.csv",
+                    help="ชื่อไฟล์ผล (relative = อยู่ใน output/) "
+                         "ต้องตั้งใหม่ต่อ backbone เช่น vlm4b_layer_sweep.csv")
     args = ap.parse_args()
 
     z = np.load(args.vlm, allow_pickle=True)
@@ -111,8 +114,14 @@ def main():
             print(f"{t} L{L:>2}: CCC={avg_ccc:.4f}  SROCC={avg_scc:.4f}", flush=True)
 
     out = pd.DataFrame(results).sort_values("CCC", ascending=False)
-    out_path = Path(__file__).resolve().parents[2] / "output" / "vlm_layer_sweep.csv"
-    out_path.parent.mkdir(exist_ok=True)
+    out_path = Path(args.out)
+    if not out_path.is_absolute():
+        out_path = Path(__file__).resolve().parents[2] / "output" / out_path
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_path.exists():
+        # กันเขียนทับผลเก่าเงียบๆ (เช่น sweep ของ 8B ตอนรัน 4B)
+        raise SystemExit(f"!! {out_path.name} มีอยู่แล้ว — ตั้ง --out ชื่อใหม่ "
+                         f"หรือย้ายไฟล์เดิมออกก่อน (ไม่เขียนทับผลเก่า)")
     out.to_csv(out_path, index=False)
     print("\n=== TOP 10 (by Direct CCC, n_train={}) ===".format(args.n_train))
     print(out.head(10).to_string(index=False, float_format=lambda x: f"{x:.4f}"))

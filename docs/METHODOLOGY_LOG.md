@@ -351,3 +351,46 @@ emo_r → delta แรงมากใน fashion (+0.382) และ landscape (+
 
 **Outputs:** `emotion_help_{analysis,correlations,by_domain,by_emotion,per_image,case_studies}.csv`
 + `output/plots/*.png` (hist, scatter ×4, by_emotion bar)
+
+---
+
+## SPEC งานที่ 1 (Qwen3-VL-4B) — เตรียมสคริปต์ไว้ รอ GPU (2026-07-17)
+
+**สถานะ: ยังรันไม่ได้ ติดฮาร์ดแวร์** (ไม่ใช่ติดโค้ด)
+
+| | ค่าที่วัดได้จริง |
+|---|---|
+| GPU ในเครื่อง | RTX 2080 — 8,192 MiB total, ว่างจริง **6,186 MiB** |
+| Qwen3-VL-4B fp16 ต้องใช้ | ~8–9 GB (weights) + activation |
+| HF cache | มีแค่ Qwen2-VL-2B → 4B ต้องดาวน์โหลด ~8 GB ก่อน |
+
+ตรงกับที่ SPEC เขียนไว้เอง ("ต้องใช้ RTX 5090, 2080 อาจไม่พอ") และอธิบายว่าทำไมเครื่องนี้
+ไม่มี model cache ของ 8B — งาน 8B รันบนเครื่อง 5090 แล้วก๊อป `vlm_features.npz` มา
+
+**ไม่เลือกทาง quantize ให้ยัดลง 2080** เพราะ SPEC สั่ง "replicate ตามเปเปอร์เป๊ะ" —
+4-bit จะได้ feature คนละตัวกับ fp16 ของเปเปอร์ เอาไปเทียบกันไม่ได้ (จะกลายเป็นคนละการทดลอง)
+
+**เตรียมไว้แล้ว: `_run_qwen4b.ps1`** — รันคำสั่งเดียวจบ 1.1→1.4 บนเครื่อง 5090
+- เช็ค VRAM ก่อนเริ่ม (< 12 GB = หยุดทันที ไม่ปล่อยให้พังตอนโหลดโมเดล)
+- resume ได้ (มี `vlm4b_features.npz` แล้วข้ามขั้น extract ที่แพงสุด)
+- **เลือก best layer จากผล sweep อัตโนมัติ** ไม่ hardcode LT15 — SPEC ย้ำว่า layer ที่ดีสุด
+  ของเปเปอร์ (ทดสอบบน AADB) อาจไม่ตรงกับ XPASS-Vis ต้อง sweep เอง
+- ทุก output เป็นชื่อ `vlm4b_*` ใหม่หมด ไม่ทับของ 8B
+
+### Bug 7: `vlm_layer_sweep.py` เขียนทับผล sweep เก่าเงียบๆ
+- **อาการ:** hardcode output เป็น `output/vlm_layer_sweep.csv` ไม่มี `--out` → พอรัน 4B
+  จะ **ทับผล sweep ของ 8B ทิ้ง** โดยไม่เตือน (ผิดหลัก "อย่าเขียนทับไฟล์เดิม")
+- **แก้:** เพิ่ม `--out` (default ชื่อเดิม = ไม่กระทบสคริปต์เก่า) + ถ้าไฟล์ปลายทางมีอยู่แล้ว
+  ให้ `SystemExit` ทันที ไม่เขียนทับ
+
+### ช่องโหว่ที่เจอ: `master_comparison_full.csv` ไม่มีสคริปต์ไหนสร้าง
+ตารางหลักของ paper **ประกอบด้วยมือ** (`build_database.py` แค่ *อ่าน* ไปทำ Excel)
+→ SPEC 1.4 "เพิ่มแถว 4B เข้าตารางหลัก" เลยทำแบบ reproducible ไม่ได้
+
+**แก้:** เขียน `src/experiments/update_master_comparison.py` — แปลง `exp1_*_summary.csv`
+→ schema ของ master, คำนวณแถว `avg` เอง, idempotent (รันซ้ำ = แทนที่แถวเดิม ไม่ append ซ้ำ),
+backup ก่อนเขียนทับเสมอ
+
+**ตรวจสอบแล้ว:** รันสคริปต์กับ `exp1_vlm_summary.csv` (8B) แบบ `--dry_run` → ได้ตัวเลข
+**ตรงกับแถว 8B ที่กรอกมือไว้ในตารางหลักทั้ง 16 ค่า** → ยืนยันทั้งตัวสคริปต์ และยืนยันย้อนหลัง
+ว่าตารางที่กรอกมือไว้ไม่ผิด
