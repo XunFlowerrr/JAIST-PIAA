@@ -1,0 +1,22 @@
+fold 0 เสร็จ (450 rows สะสม)
+fold 1 เสร็จ (900 rows สะสม)
+fold 2 เสร็จ (1350 rows สะสม)
+fold 3 เสร็จ (1800 rows สะสม)
+fold 4 เสร็จ (2322 rows สะสม)
+
+============================================================================
+SUPPORT = 100  (เฉลี่ยข้ามทุก user ครบ 5 folds)
+============================================================================
+domain     art  fashion  landscape   avg
+setting                                 
+P-oracle 0.725    0.715      0.734 0.725
+Direct   0.414    0.220      0.330 0.321
+Pop-emo  0.395    0.247      0.382 0.342
+Pers-emo 0.313    0.099      0.223 0.212
+Delta    0.362    0.165      0.293 0.273
+Hybrid   0.447    0.257      0.368 0.357
+
+emo_r (Delta) เฉลี่ย: 0.250
+จุดอ้างอิง paper: ICI CCC — art .493 / fashion .319 / landscape .458 / avg .423
+
+Files: D:\PINWA\PROJECT\JAIST-PIAA\output\exp1_qwen2_verify_summary.csv  D:\PINWA\PROJECT\JAIST-PIAA\output\exp1_qwen2_verify_per_user.csv
