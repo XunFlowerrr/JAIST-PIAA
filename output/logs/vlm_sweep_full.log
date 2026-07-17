@@ -1,0 +1,864 @@
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\vlm_layer_sweep.py:40: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  s = spearmanr(y, p).statistic
+LT L 0: CCC=-0.0000  SROCC=nan
+LT L 1: CCC=0.3313  SROCC=0.3661
+LT L 2: CCC=0.3361  SROCC=0.3733
+LT L 3: CCC=0.3419  SROCC=0.3809
+LT L 4: CCC=0.3458  SROCC=0.3858
+LT L 5: CCC=0.3441  SROCC=0.3845
+LT L 6: CCC=0.3458  SROCC=0.3872
+LT L 7: CCC=0.3472  SROCC=0.3878
+LT L 8: CCC=0.3433  SROCC=0.3840
+LT L 9: CCC=0.3510  SROCC=0.3898
+LT L10: CCC=0.3614  SROCC=0.3992
+LT L11: CCC=0.3603  SROCC=0.3974
+LT L12: CCC=0.3676  SROCC=0.4029
+LT L13: CCC=0.3728  SROCC=0.4088
+LT L14: CCC=0.3700  SROCC=0.4065
+LT L15: CCC=0.3756  SROCC=0.4126
+LT L16: CCC=0.3738  SROCC=0.4108
+LT L17: CCC=0.3751  SROCC=0.4119
+LT L18: CCC=0.3734  SROCC=0.4101
+LT L19: CCC=0.3758  SROCC=0.4129
+LT L20: CCC=0.3763  SROCC=0.4130
+LT L21: CCC=0.3717  SROCC=0.4086
+LT L22: CCC=0.3713  SROCC=0.4093
+LT L23: CCC=0.3693  SROCC=0.4073
+LT L24: CCC=0.3670  SROCC=0.4057
+LT L25: CCC=0.3678  SROCC=0.4054
+LT L26: CCC=0.3694  SROCC=0.4092
+LT L27: CCC=0.3718  SROCC=0.4110
+LT L28: CCC=0.3747  SROCC=0.4134
+LT L29: CCC=0.3725  SROCC=0.4118
+LT L30: CCC=0.3723  SROCC=0.4122
+LT L31: CCC=0.3748  SROCC=0.4153
+LT L32: CCC=0.3779  SROCC=0.4190
+LT L33: CCC=0.3777  SROCC=0.4197
+LT L34: CCC=0.3764  SROCC=0.4199
+LT L35: CCC=0.3769  SROCC=0.4206
+LT L36: CCC=0.3732  SROCC=0.4163
+LV L 0: CCC=0.3490  SROCC=0.3801
+LV L 1: CCC=0.3526  SROCC=0.3828
+LV L 2: CCC=0.3539  SROCC=0.3859
+LV L 3: CCC=0.3542  SROCC=0.3909
+LV L 4: CCC=0.3577  SROCC=0.3937
+LV L 5: CCC=0.3584  SROCC=0.3951
+LV L 6: CCC=0.3584  SROCC=0.3951
+LV L 7: CCC=0.3580  SROCC=0.3952
+LV L 8: CCC=0.3582  SROCC=0.3943
+LV L 9: CCC=0.3605  SROCC=0.3968
+LV L10: CCC=0.3599  SROCC=0.3960
+LV L11: CCC=0.3583  SROCC=0.3949
+LV L12: CCC=0.3591  SROCC=0.3953
+LV L13: CCC=0.3572  SROCC=0.3947
+LV L14: CCC=0.3585  SROCC=0.3965
+LV L15: CCC=0.3586  SROCC=0.3981
+LV L16: CCC=0.3581  SROCC=0.3989
+LV L17: CCC=0.3569  SROCC=0.3975
+LV L18: CCC=0.3545  SROCC=0.3956
+LV L19: CCC=0.3528  SROCC=0.3947
+LV L20: CCC=0.3527  SROCC=0.3963
+LV L21: CCC=0.3513  SROCC=0.3952
+LV L22: CCC=0.3514  SROCC=0.3953
+LV L23: CCC=0.3518  SROCC=0.3940
+LV L24: CCC=0.3504  SROCC=0.3910
+LV L25: CCC=0.3495  SROCC=0.3881
+LV L26: CCC=0.3501  SROCC=0.3878
+LV L27: CCC=0.3539  SROCC=0.3913
+LV L28: CCC=0.3551  SROCC=0.3927
+LV L29: CCC=0.3544  SROCC=0.3930
+LV L30: CCC=0.3522  SROCC=0.3899
+LV L31: CCC=0.3524  SROCC=0.3910
+LV L32: CCC=0.3510  SROCC=0.3889
+LV L33: CCC=0.3506  SROCC=0.3900
+LV L34: CCC=0.3499  SROCC=0.3912
+LV L35: CCC=0.3488  SROCC=0.3914
+LV L36: CCC=0.3440  SROCC=0.3917
+
+=== TOP 10 (by Direct CCC, n_train=100) ===
+type  layer    CCC  SROCC
+  LT     32 0.3779 0.4190
+  LT     33 0.3777 0.4197
+  LT     35 0.3769 0.4206
+  LT     34 0.3764 0.4199
+  LT     20 0.3763 0.4130
+  LT     19 0.3758 0.4129
+  LT     15 0.3756 0.4126
+  LT     17 0.3751 0.4119
+  LT     31 0.3748 0.4153
+  LT     28 0.3747 0.4134
+
+CLIP-Direct ref: art=0.389 fashion=0.202 landscape=0.311 avg=0.301
+Saved: D:\PINWA\PROJECT\JAIST-PIAA\output\vlm_layer_sweep.csv

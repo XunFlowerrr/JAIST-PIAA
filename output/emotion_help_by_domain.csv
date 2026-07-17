@@ -1,0 +1,4 @@
+domain,n_users,delta_mean,delta_median,pct_positive,img_improve_mean
+art,129,0.0725,0.0712,93.0233,0.0243
+fashion,129,0.0625,0.061,88.3721,0.0048
+landscape,129,0.0845,0.0791,93.7984,0.0176

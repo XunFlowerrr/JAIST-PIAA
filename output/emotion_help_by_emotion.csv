@@ -1,0 +1,8 @@
+dominant_emotion,n_images,improve_mean,improve_median,rq4_stability
+distasteful,1134,0.0425,0.0385,0.3599
+impressed,591,0.0208,0.0104,0.497
+amused,1101,0.0139,0.0044,0.5705
+motivated,780,0.0133,0.0066,0.2902
+nostalgic,936,0.0061,0.0027,0.1377
+sad,906,0.006,0.0005,0.2213
+intellectual,713,0.0005,0.0023,0.4357

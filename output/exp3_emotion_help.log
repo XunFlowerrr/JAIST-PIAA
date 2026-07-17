@@ -1,0 +1,24 @@
+=== Part 1: user-level ===
+user-domain pairs: 387 (129 users x 3 domains, 5 folds partition)
+positive delta: 91.7% | mean +0.0732 | median +0.0708
+domain    feature   n  pearson_r    pearson_p  spearman_r   spearman_p
+   ALL      emo_r 387      0.309 5.105733e-10       0.304 1.015273e-09
+   ALL rating_var 387      0.011 8.238043e-01       0.046 3.673604e-01
+   ALL direct_ccc 387      0.149 3.272508e-03       0.169 8.248032e-04
+   ALL   n_unique 387      0.043 3.994640e-01       0.005 9.260251e-01
+=== Part 2: per-image predictions ===
+=== Part 3: image-level + cases ===
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\exp3_emotion_help.py:265: UserWarning: Glyph 65291 (\N{FULLWIDTH PLUS SIGN}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\PINWA\PROJECT\JAIST-PIAA\src\experiments\exp3_emotion_help.py:266: UserWarning: Glyph 65291 (\N{FULLWIDTH PLUS SIGN}) missing from font(s) DejaVu Sans.
+  fig.savefig(PLOTS / "emotion_help_by_emotion.png", dpi=150)
+[2.3] delta vs RQ4 emotion stability: Spearman r = +0.393 (p = 0.383, n = 7 emotions)
+         case stimulus_id    domain  improve_mean  err_direct  err_hybrid
+emotion_helps          56 landscape         0.663       1.231       0.568
+emotion_helps        1316 landscape         0.648       1.749       1.100
+emotion_helps        3099 landscape         0.609       1.602       0.992
+emotion_hurts        2805       art        -0.691       1.489       2.180
+emotion_hurts        2940   fashion        -0.652       0.501       1.153
+emotion_hurts           5 landscape        -0.622       0.890       1.512
+
+Done. outputs in output/emotion_help_* and output/plots/
