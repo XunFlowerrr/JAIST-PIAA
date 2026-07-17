@@ -1,0 +1,47 @@
+fold 0 done (1800 rows)
+fold 1 done (3600 rows)
+fold 2 done (5400 rows)
+fold 3 done (7200 rows)
+fold 4 done (9288 rows)
+
+=== SUPPORT 10 (CCC) ===
+domain     art  fashion  landscape   avg
+setting                                 
+P-oracle 0.524    0.538      0.547 0.536
+Direct   0.283    0.174      0.223 0.227
+Pop-emo  0.212    0.128      0.202 0.181
+Pers-emo 0.094    0.038      0.087 0.073
+Delta    0.141    0.062      0.116 0.106
+Hybrid   0.254    0.147      0.201 0.201
+
+=== SUPPORT 25 (CCC) ===
+domain     art  fashion  landscape   avg
+setting                                 
+P-oracle 0.658    0.632      0.672 0.654
+Direct   0.367    0.235      0.311 0.304
+Pop-emo  0.309    0.190      0.292 0.263
+Pers-emo 0.252    0.110      0.218 0.193
+Delta    0.270    0.114      0.230 0.205
+Hybrid   0.375    0.228      0.329 0.311
+
+=== SUPPORT 50 (CCC) ===
+domain     art  fashion  landscape   avg
+setting                                 
+P-oracle 0.694    0.684      0.710 0.696
+Direct   0.417    0.268      0.359 0.348
+Pop-emo  0.361    0.227      0.348 0.312
+Pers-emo 0.347    0.170      0.275 0.264
+Delta    0.352    0.178      0.288 0.272
+Hybrid   0.436    0.280      0.382 0.366
+
+=== SUPPORT 100 (CCC) ===
+domain     art  fashion  landscape   avg
+setting                                 
+P-oracle 0.725    0.715      0.734 0.725
+Direct   0.460    0.298      0.398 0.386
+Pop-emo  0.386    0.255      0.377 0.339
+Pers-emo 0.402    0.207      0.326 0.312
+Delta    0.399    0.206      0.332 0.312
+Hybrid   0.478    0.308      0.412 0.400
+
+Saved output/exp1_ftpf_emo_summary.csv

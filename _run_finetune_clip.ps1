@@ -2,7 +2,8 @@ $root = 'D:\PINWA\PROJECT\JAIST-PIAA'
 Set-Location $root
 $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
 $py  = "$root\.venv\Scripts\python.exe"
-$log = "$root\output\finetune_clip.log"
+$log = "$root\output\logs\finetune_clip.log"
+New-Item -ItemType Directory -Force "$root\output\logs" | Out-Null
 "" | Set-Content $log
 function Log($m){ Add-Content $log "$(Get-Date -Format 'HH:mm:ss')  $m" }
 function Run($label,[string[]]$a){ Log "=== $label ==="; & $py @a *>> $log; if($LASTEXITCODE -ne 0){Log "$label FAILED $LASTEXITCODE"; exit 1}; Log "=== $label DONE ===" }

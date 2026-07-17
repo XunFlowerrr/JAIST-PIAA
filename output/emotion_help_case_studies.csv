@@ -1,7 +1,7 @@
-stimulus_id,domain,mean_improvement,n_users,mean_true,mean_emo_err,top_emotion,sample_file,case
-2205,fashion,0.530631745708577,5,3.0,0.604282546043396,intellectual,0113.jpg,emotion_helps
-4484,fashion,0.495852981041706,6,1.5,0.6228301326433817,distasteful,0745.jpg,emotion_helps
-4106,landscape,0.48564218592868863,5,5.4,0.49882047687258046,amused,fKgP6JGAM_A_0086799_0088599.mp4,emotion_helps
-174,landscape,-0.5096175201997152,5,3.8,0.6405183264187404,amused,tF-g7-LTqwk_0007751_0009551.mp4,emotion_hurts
-261,art,-0.4228073237823411,5,4.0,0.5359837225505284,amused,anders-zorn_red-sand.jpg,emotion_hurts
-2437,landscape,-0.4163312521485724,5,3.6,0.38381944383893696,amused,2wfr3qHWxl0_0126904_0128704.mp4,emotion_hurts
+case,stimulus_id,domain,sample_file,image_path,n_users,improve_mean,err_direct,err_hybrid,y_true_mean,pred_direct_mean,pred_hybrid_mean,emo_true_impressed,emo_pred_impressed,emo_true_intellectual,emo_pred_intellectual,emo_true_motivated,emo_pred_motivated,emo_true_amused,emo_pred_amused,emo_true_nostalgic,emo_pred_nostalgic,emo_true_sad,emo_pred_sad,emo_true_distasteful,emo_pred_distasteful
+emotion_helps,56,landscape,RcgvSgHgilM_0007350_0009150.mp4,D:\PINWA\PROJECT\JAIST-PIAA\Dataset\sample\scenery_extracted\scenery_image\RcgvSgHgilM_0007350_0009150.jpg,3,0.663,1.231,0.568,5.0,4.21,4.56,3.33,3.33,1.33,1.77,4.33,3.15,3.33,3.61,1.67,2.29,2.67,1.48,1.33,0.89
+emotion_helps,1316,landscape,YBYffAXnOEw_0016260_0018060.mp4,D:\PINWA\PROJECT\JAIST-PIAA\Dataset\sample\scenery_extracted\scenery_image\YBYffAXnOEw_0016260_0018060.jpg,3,0.648,1.749,1.1,1.33,3.08,2.43,1.0,2.01,2.0,2.08,1.0,1.47,2.67,2.84,1.33,1.12,1.33,1.32,2.67,1.74
+emotion_helps,3099,landscape,8W4ZTX1z02E_0061007_0062807.mp4,D:\PINWA\PROJECT\JAIST-PIAA\Dataset\sample\scenery_extracted\scenery_image\8W4ZTX1z02E_0061007_0062807.jpg,3,0.609,1.602,0.992,1.33,2.94,2.33,2.33,2.43,1.67,2.64,2.0,2.26,1.67,2.12,3.0,2.98,1.67,2.05,3.0,3.35
+emotion_hurts,2805,art,giuseppe-arcimboldo_vertumnus-emperor-rudolph-ii(1).jpg,D:\PINWA\PROJECT\JAIST-PIAA\Dataset\sample\art_extracted\art\giuseppe-arcimboldo_vertumnus-emperor-rudolph-ii(1).jpg,3,-0.691,1.489,2.18,2.33,3.82,4.51,2.67,2.73,4.0,3.2,1.0,1.3,2.33,2.61,1.0,1.47,1.0,1.44,2.67,2.51
+emotion_hurts,2940,fashion,0284.jpg,D:\PINWA\PROJECT\JAIST-PIAA\Dataset\sample\fashion_extracted\fashion\0284.jpg,3,-0.652,0.501,1.153,4.0,3.67,2.85,2.5,2.15,3.33,2.34,1.5,1.58,3.33,2.67,1.33,1.51,1.17,1.37,1.33,1.76
+emotion_hurts,5,landscape,Tlqv2y69Wgo_0115350_0117150.mp4,D:\PINWA\PROJECT\JAIST-PIAA\Dataset\sample\scenery_extracted\scenery_image\Tlqv2y69Wgo_0115350_0117150.jpg,3,-0.622,0.89,1.512,3.67,3.91,4.5,3.0,3.08,2.67,3.13,2.67,2.49,3.33,3.5,2.0,1.61,1.0,1.06,1.0,1.35

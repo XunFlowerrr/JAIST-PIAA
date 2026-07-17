@@ -295,3 +295,59 @@ screen ที่มี leak (Bug 4) แต่เป็นหลักฐาน�
 **เอกสารใหม่:** `docs/FILE_INVENTORY.md` — .npz/.ps1 ทุกไฟล์คืออะไร ใครใช้ สร้างใหม่ยังไง
 รวมคำอธิบายว่าทำไม frozen = 512 มิติ แต่ fine-tuned = 768 มิติ (projection head vs vision hidden state
 ของ ViT-B/16 ตัวเดียวกัน ไม่ใช่คนละ backbone)
+
+---
+
+## exp3_emotion_help.py — รันสำเร็จครั้งแรก + เจอ bug pandas 3.0 (2026-07-17)
+
+**บริบท:** `exp3_emotion_help.py` (สคริปต์รวบยอดของ SPEC งานที่ 2) **ไม่เคยรันสำเร็จมาก่อน** —
+ติดที่ `clip_features.npz` หาย (ดู housekeeping ข้างบน) ผลชุดเดิม (2026-07-07) มาจากสคริปต์รุ่นก่อน
+(`emotion_help_analysis.py` + `emotion_help_cases.py`) ตอนนี้รันได้แล้ว
+
+**ผลตรงกับของเดิมทุกตัว** (ยืนยันว่า `clip_features.npz` ที่ extract ใหม่ถูกต้อง):
+387 units, 91.7% positive, delta mean +0.0732 / median +0.0708,
+emo_r → delta Spearman +0.304 (p=1e-9), direct_ccc +0.169, rating_var +0.046, n_unique +0.005
+
+### Bug 6: pandas 3.0 เปลี่ยน text column จาก `object` → `str` dtype
+
+- **อาการ:** `(rq4 join skipped: list index out of range)` — ส่วน 2.3 ของ SPEC (join กับ RQ4
+  emotion stability) **fail เงียบๆ** แล้วเขียน `emotion_help_by_emotion.csv` ที่ขาดคอลัมน์
+  `rq4_stability` ออกมาเฉยๆ ไม่มี error ให้เห็น
+- **สาเหตุ:** โค้ดหาคอลัมน์ข้อความด้วย `rq4[c].dtype == object` แต่ pandas 3.0.3 อ่าน
+  text column เป็น dtype `str` (ไม่ใช่ `object` แบบ pandas 2.x) → list comprehension คืน `[]`
+  → `[0]` ระเบิดเป็น IndexError → ตกไปที่ `except` ที่ print แล้วไปต่อ
+- **แก้:** ใช้ `pd.api.types.is_numeric_dtype()` แยกคอลัมน์ตัวเลข/ข้อความแทน (ไม่ผูกกับ dtype
+  ภายในของ pandas) + เปลี่ยน `except` ให้ `raise` ต่อ ไม่ให้ fail เงียบอีก + เช็คว่า join
+  แล้ว match จริง (ถ้า match 0 แถวให้ error)
+- **บทเรียน:** `except Exception: print(...)` แล้วไปต่อ = bug ซ่อนตัว. ขั้นที่ SPEC สั่งไว้
+  ต้อง fail ดังเสมอ. grep ทั้ง repo แล้ว pattern นี้มีที่เดียว (แก้แล้ว)
+
+### 2.3 (ผลใหม่ที่เพิ่งได้ — RQ4 join): **null อย่างซื่อสัตย์**
+
+| dominant emotion | n_images | improve_mean | RQ4 stability |
+|---|---|---|---|
+| distasteful | 1134 | 0.0425 | 0.360 |
+| impressed | 591 | 0.0208 | 0.497 |
+| amused | 1101 | 0.0139 | 0.570 |
+| motivated | 780 | 0.0133 | 0.290 |
+| nostalgic | 936 | 0.0061 | 0.138 |
+| sad | 906 | 0.0060 | 0.221 |
+| intellectual | 713 | 0.0005 | 0.436 |
+
+**delta vs RQ4 stability: Spearman +0.393 (p=0.383, n=7 emotions)**
+
+สมมติฐานใน SPEC ("emotion ช่วยมากในภาพที่กระตุ้นอารมณ์ที่ทายได้เสถียร") → **ยังสรุปไม่ได้**
+ทิศทางเป็นบวกตามคาด แต่ **ไม่ significant** และตัวที่ช่วยมากสุด (distasteful, +0.0425) กลับมี
+stability แค่ปานกลาง (0.360) ส่วน amused ที่เสถียรสุด (0.570) ช่วยแค่ +0.0139
+→ n=7 emotions น้อยเกินกว่าจะทดสอบได้จริง **ห้ามเคลมว่ายืนยันสมมติฐาน**
+(กลไกระดับ user ยังเป็น emo_r ตามเดิม — อันนั้น n=387 และ p=1e-9 แข็งอยู่)
+
+### 2.3 by domain (per-user delta)
+landscape +0.0845 (93.8% positive) > art +0.0725 (93.0%) > fashion +0.0625 (88.4%)
+
+### per-domain correlation (ที่น่าสนใจสำหรับ paper)
+emo_r → delta แรงมากใน fashion (+0.382) และ landscape (+0.342) แต่ **art ไม่ significant**
+(+0.140, p=0.11) → กลไก emo_r ไม่ได้เท่ากันทุก domain ควร frame ให้ตรง
+
+**Outputs:** `emotion_help_{analysis,correlations,by_domain,by_emotion,per_image,case_studies}.csv`
++ `output/plots/*.png` (hist, scatter ×4, by_emotion bar)

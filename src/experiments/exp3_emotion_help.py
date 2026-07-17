@@ -229,15 +229,28 @@ def image_level(pi, df_user):
                   improve_median=("improve_mean", "median"))
              .reset_index().sort_values("improve_mean", ascending=False))
     # join RQ4 stability ถ้ามี
+    # หมายเหตุ: อย่าเช็ค dtype == object เพื่อหาคอลัมน์ข้อความ — pandas 3.0
+    # เปลี่ยน text column เป็น dtype 'str' ทำให้เช็คแบบนั้นไม่เจออะไรเลย
     try:
         rq4 = pd.read_csv(OUT / "rq4_per_emotion_consistency.csv")
-        emo_col = [c for c in rq4.columns if rq4[c].dtype == object][0]
-        num_col = [c for c in rq4.columns if rq4[c].dtype != object][0]
-        stab = rq4[[emo_col, num_col]]
+        num_cols = [c for c in rq4.columns
+                    if pd.api.types.is_numeric_dtype(rq4[c])]
+        emo_cols = [c for c in rq4.columns if c not in num_cols]
+        if not emo_cols or not num_cols:
+            raise ValueError(f"unexpected rq4 schema: {list(rq4.columns)}")
+        stab = rq4[[emo_cols[0], num_cols[0]]].copy()
         stab.columns = ["dominant_emotion", "rq4_stability"]
         be = be.merge(stab, on="dominant_emotion", how="left")
+        if be["rq4_stability"].isna().all():
+            raise ValueError("rq4 join matched 0 emotions (ชื่อ emotion ไม่ตรงกัน?)")
+        r_stab = spearmanr(be["improve_mean"], be["rq4_stability"])
+        print(f"[2.3] delta vs RQ4 emotion stability: "
+              f"Spearman r = {r_stab.statistic:+.3f} (p = {r_stab.pvalue:.3f}, "
+              f"n = {len(be)} emotions)")
     except Exception as ex:
-        print(f"(rq4 join skipped: {ex})")
+        # อย่าเงียบ — 2.3 ใน SPEC ต้องการ join นี้
+        print(f"!! rq4 join FAILED: {type(ex).__name__}: {ex}")
+        raise
     be.round(4).to_csv(OUT / "emotion_help_by_emotion.csv", index=False)
 
     # bar plot by dominant emotion

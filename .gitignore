@@ -12,8 +12,18 @@ wheels/
 /Dataset
 /MIR_finetune_models
 
-# feature files (ใหญ่ — สร้างใหม่ได้จากสคริปต์ / ส่งผ่าน Drive)
-*.npz
-# logs / stray run artifacts
-output/*.log
-output/*.err
+# ── feature files (.npz) ──────────────────────────────────────────────
+# นโยบาย (2026-07-17): commit ขึ้น repo ให้หมด ยกเว้นตัวที่เกินลิมิต GitHub
+# → ไม่ต้อง zip ส่ง Drive อีก ดูรายละเอียดทุกไฟล์ใน docs/FILE_INVENTORY.md
+#
+# GitHub: hard limit 100 MB/ไฟล์ (push ไม่ผ่าน), warning ที่ 50 MB
+# ที่ commit: clip_features 12MB, traits 4KB, clip_ft* + clip_ftpf* 18MB×12,
+#             vlm_LT15 61MB (เกิน warning แต่ผ่าน hard limit) รวม ~285 MB
+#
+# vlm_features.npz = 3.5 GB → เกิน hard limit 35 เท่า commit ไม่ได้เด็ดขาด
+# เป็นผลของ GPU ~30 ชม. **ห้ามลบจากเครื่อง** (สร้างใหม่ = 30 ชม.)
+# ตัวกลั่นแล้ว vlm_LT15.npz อยู่ใน repo → ถ้าไฟล์ 3.5GB หาย งานส่วนใหญ่ยังรอด
+vlm_features.npz
+
+# ไฟล์ 4B ที่กำลังจะสร้าง (SPEC งานที่ 1) — น่าจะ ~2 GB เกินลิมิตเหมือนกัน
+vlm4b_features.npz
