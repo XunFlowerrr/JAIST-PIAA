@@ -264,3 +264,34 @@ delta = Hybrid_CCC − Direct_CCC. ข้อมูล: exp1_per_user.csv (CLIP f
 
 **Mechanism สรุป (1 ประโยค):** emotion-mediation ช่วยตามสัดส่วน "ความแม่นการทายอารมณ์" (emo_r) เท่านั้น —
 ไม่เกี่ยวกับความกระจายคะแนนหรือจำนวน rating. Output: emotion_help_{analysis,correlations,by_domain,perimage,case_studies}.csv + hist/scatter PNG
+
+---
+
+## Housekeeping: จัดระเบียบไฟล์ .npz / .ps1 (2026-07-17)
+
+**ปัญหาที่เจอ:** `clip_features.npz` (CLIP frozen — baseline หลักของทั้งโปรเจกต์) และ
+`qwen2vl_features.npz` **หายไปจากเครื่อง** ทั้งคู่อยู่ใน `.gitignore` (`*.npz`) → กู้จาก git ไม่ได้
+ผลกระทบ: `exp3_emotion_help.py:135` โหลด `clip_features.npz` แบบบังคับ ไม่มี fallback
+→ งาน Emotion-Help (priority 1 ของ SPEC) **rerun ไม่ได้** จนกว่าจะ extract ใหม่
+ตัวเลขที่รันไว้แล้วใน `output/emotion_help_*.csv` (2026-07-09) ยังใช้ได้ ไม่กระทบ
+
+**แก้:** extract `clip_features.npz` ใหม่จาก `Dataset/sample` (รูปครบ 13,058 ไฟล์)
+สคริปต์ deterministic (CLIP frozen + `.eval()`, ไม่มี random) → ต้องได้ค่าเดิมเป๊ะ
+ตรวจสอบโดยเทียบ CCC กับ `master_comparison_full.csv` (Direct avg 0.2927 / Hybrid avg 0.3658)
+
+**ยังค้าง:** `qwen2vl_features.npz` ยังไม่ extract ใหม่ (ต้องใช้ GPU) — ตัวเลข Qwen2-vision
+ในตารางหลักยังอยู่ครบใน `output/exp1_qwen2_*.csv` แต่ reproduce ไม่ได้จนกว่าจะ extract
+
+**ลบทิ้ง (ตายจริง ยืนยันแล้ว):**
+- `_run_exp1_fairsplit.ps1` — `_run_final_compare.ps1` ครอบหมดแล้ว; step ที่เหลือ (`aggregate_final.py`
+  → `final_comparison.csv`) เป็น n_folds=1 ถูกแทนด้วย `master_comparison_full.csv` (n_folds=5)
+- `_run_qwen2_pipeline.ps1` — ชี้ path `code\...` ที่ไม่มีแล้ว (โค้ดย้ายไป `src/`)
+- `code/` — เหลือแต่ `__pycache__`, ไม่มี `.py` เลย
+
+**เก็บไว้ (ตัดสินใจแล้ว):** `clip_ft_{emotion,overall}.npz` + `_run_finetune_clip.ps1` เป็นเวอร์ชัน
+screen ที่มี leak (Bug 4) แต่เป็นหลักฐานของ paper finding #3 (leakage ablation −0.09) → เก็บ
+แต่ mark ชัดใน `docs/FILE_INVENTORY.md` ว่าห้ามใช้ในตารางหลัก (ใช้ `clip_ftpf_*` แทน)
+
+**เอกสารใหม่:** `docs/FILE_INVENTORY.md` — .npz/.ps1 ทุกไฟล์คืออะไร ใครใช้ สร้างใหม่ยังไง
+รวมคำอธิบายว่าทำไม frozen = 512 มิติ แต่ fine-tuned = 768 มิติ (projection head vs vision hidden state
+ของ ViT-B/16 ตัวเดียวกัน ไม่ใช่คนละ backbone)
